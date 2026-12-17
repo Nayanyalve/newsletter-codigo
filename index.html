@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Editor de Newsletter SPRAL</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <header class="toolbar">
+    <h1>Editor de Newsletter</h1>
+    <button id="exportar" type="button">Exportar HTML</button>
+  </header>
+
+  <main class="aplicacao">
+
+    <!-- PAINEL DE EDIÇÃO -->
+
+    <aside class="painel">
+
+      <form id="editor">
+
+        <h2>Identidade</h2>
+
+        <label>
+          Nome da publicação
+          <input name="marca" value="SPRAL">
+        </label>
+
+        <label>
+          Logo SPRAL
+          <input id="logoUpload" type="file" accept="image/*">
+        </label>
+
+        <label>
+          Cor de destaque
+          <input id="cor" type="color" value="#e60023">
+        </label>
+
+        <section>
+          <h2>Conteúdo principal</h2>
+
+          <label>
+            Título
+            <input
+              name="titulo"
+              value="Boas ideias merecem ser partilhadas"
+            >
+          </label>
+
+          <label>
+            Introdução
+            <textarea name="introducao" rows="4">Olá! Nesta edição reunimos novidades, números e ideias para inspirar a sua semana. Prepare um café e venha descobrir.</textarea>
+          </label>
+
+          <label>
+            Título da seção
+            <input
+              name="secao"
+              value="O que está a acontecer"
+            >
+          </label>
+
+          <label>
+            Texto da seção
+            <textarea name="texto" rows="4">Lançamos uma nova iniciativa para aproximar a comunidade. As inscrições já estão abertas e há novidades preparadas para as próximas semanas.</textarea>
+          </label>
+        </section>
+
+        <section>
+          <h2>Indicadores</h2>
+
+          <label>
+            Número 1
+            <input name="numero1" value="1.240">
+          </label>
+
+          <label>
+            Descrição 1
+            <input name="descricao1" value="leitores">
+          </label>
+
+          <label>
+            Número 2
+            <input name="numero2" value="18">
+          </label>
+
+          <label>
+            Descrição 2
+            <input name="descricao2" value="projetos ativos">
+          </label>
+
+          <label>
+            Número 3
+            <input name="numero3" value="92%">
+          </label>
+
+          <label>
+            Descrição 3
+            <input name="descricao3" value="de satisfação">
+          </label>
+        </section>
+
+        <section>
+          <h2>Destaque</h2>
+
+          <label>
+            Título do destaque
+            <input name="destaque" value="Acidente no dia 15/11">
+          </label>
+
+          <label>
+            Data ou categoria
+            <input name="data" value="Acidente · 15/11">
+          </label>
+        </section>
+
+        <section>
+          <h2>Contato</h2>
+
+          <label>
+            Título
+            <input name="contato" value="Pergunte para nós">
+          </label>
+
+          <label>
+            Mensagem
+            <textarea name="mensagem" rows="3">Tem uma pergunta ou sugestão? Queremos ouvir.</textarea>
+          </label>
+
+          <label>
+            Texto do botão
+            <input name="botao" value="Saiba mais">
+          </label>
+
+          <label>
+            Link do botão
+            <input name="link" placeholder="https://">
+          </label>
+        </section>
+
+        <section>
+          <h2>Fotos</h2>
+
+          <label>
+            Adicionar fotos
+            <input
+              id="fotosUpload"
+              type="file"
+              accept="image/*"
+              multiple
+            >
+          </label>
+
+          <p>
+            Arraste fotos do computador para a newsletter.
+            Use × para excluir e ⤢ para mudar o tamanho.
+          </p>
+        </section>
+
+      </form>
+
+    </aside>
+
+    <!-- PRÉ-VISUALIZAÇÃO -->
+
+    <section class="area-preview">
+
+      <div class="legenda-preview">
+        PRÉ-VISUALIZAÇÃO AO VIVO
+      </div>
+
+      <article id="newsletter" class="newsletter">
+
+        <div class="conteudo">
+
+          <header class="cabecalho-news">
+
+            <img
+              id="logo"
+              src="spral_logo.png.png"
+              alt="Logo SPRAL"
+            >
+
+            <span id="logoTexto" hidden data-campo="marca">
+              SPRAL
+            </span>
+
+          </header>
+
+          <h1 class="redimensionavel" data-min="22" data-max="70">
+            <span data-campo="titulo"></span>
+          </h1>
+
+          <p class="introducao redimensionavel" data-min="10" data-max="32">
+            <span data-campo="introducao"></span>
+          </p>
+
+          <section class="materia">
+
+            <h2 class="redimensionavel" data-min="12" data-max="40">
+              <span data-campo="secao"></span>
+            </h2>
+
+            <p class="redimensionavel" data-min="10" data-max="32">
+              <span data-campo="texto"></span>
+            </p>
+
+          </section>
+
+          <!-- FOTOS INSERIDAS AQUI -->
+
+          <div id="galeria" class="galeria"></div>
+
+          <!-- INDICADORES -->
+
+          <section class="indicadores">
+
+            <div>
+              <strong data-campo="numero1"></strong>
+              <small data-campo="descricao1"></small>
+            </div>
+
+            <div>
+              <strong data-campo="numero2"></strong>
+              <small data-campo="descricao2"></small>
+            </div>
+
+            <div>
+              <strong data-campo="numero3"></strong>
+              <small data-campo="descricao3"></small>
+            </div>
+
+          </section>
+
+          <!-- DESTAQUE -->
+
+          <section class="destaque">
+
+            <h2 class="redimensionavel" data-min="12" data-max="40">
+              <span data-campo="destaque"></span>
+            </h2>
+
+            <span class="data" data-campo="data"></span>
+
+          </section>
+
+          <!-- CONTATO -->
+
+          <section class="contato">
+
+            <h2 class="redimensionavel" data-min="12" data-max="40">
+              <span data-campo="contato"></span>
+            </h2>
+
+            <p class="redimensionavel" data-min="10" data-max="32">
+              <span data-campo="mensagem"></span>
+            </p>
+
+          </section>
+
+          <!-- RODAPÉ -->
+
+          <footer class="rodape">
+
+            <p>
+              Até à próxima edição,<br>
+              A equipa <span data-campo="marca"></span>
+            </p>
+
+            <div class="legal">
+              Recebeu esta newsletter porque subscreveu as nossas atualizações.
+              <br>
+              © 2026 <span data-campo="marca"></span>
+              · Boletim Interno
+              · Todos os direitos reservados
+            </div>
+
+          </footer>
+
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
